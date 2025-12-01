@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Reys Clothes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <header>
+        <h1>Reys Shop</h1>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="filtrarCategoria('todos')">Inicio</a></li>
+                <li><a href="#" onclick="filtrarCategoria('hombre')">Hombres</a></li>
+                <li><a href="#" onclick="filtrarCategoria('mujer')">Mujeres</a></li>
+                <li><a href="#" onclick="filtrarCategoria('accesorios')">Accesorios</a></li>
+                <li><a href="#" onclick="filtrarCategoria('calzado')">Calzado</a></li>
+            </ul>
+        </nav>
+
+        <div class="carrito-icon" onclick="toggleCarrito()">
+            🛒 <span id="contador-carrito">0</span>
+        </div>
+    </header>
+
+   
+    <section class="buscador">
+        <input type="text" id="input-busqueda" placeholder="Buscar producto..." onkeyup="buscarProducto()">
+    </section>
+
+   
+    <section class="productos">
+        <h2>Nuevos Productos</h2>
+
+        <div class="grid" id="grid-productos">
+
+            <!-- Cada producto ahora tiene data-categoria -->
+            <div class="producto" data-categoria="hombre">
+                <img src="https://cdn-images.farfetch-contents.com/20/87/66/55/20876655_50767597_600.jpg" alt="Camisa Negra">
+                <h3>Camisa Burberry</h3>
+                <p>$29900 MXN</p>
+                <button onclick="agregarCarrito('Camisa Negra', 299)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="hombre">
+                <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTGn5ZtTfXf4qzS6I9DVM_ym4ZchOiwpmulPA6O1Cg3UTxL73O1dxj9jom7BX47yDOuzomrePWH1AnIRw38ykRD9_nIy4jjeh6wpiUluM91iEosqiLcgKWSGV90cnzUPpu_pbSDcQ&usqp=CAc" alt="Hoodie Oversize">
+                <h3>Hoodie Oversize Versace</h3>
+                <p>$49900 MXN</p>
+                <button onclick="agregarCarrito('Hoodie Oversize', 499)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="hombre">
+                <img src="https://d3vfig6e0r0snz.cloudfront.net/rcYjnYuenaTH5vyDF/images/products/cd05e047430a882033b827c84da63227.webp" alt="Pantalón Cargo">
+                <h3>Pantalón Cargo Gucci</h3>
+                <p>$39900 MXN</p>
+                <button onclick="agregarCarrito('Pantalón Cargo', 399)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="mujer">
+                <img src="https://cdn-images.farfetch-contents.com/29/38/06/87/29380687_58445940_2048.jpg" alt="Playera Oversize Blanca">
+                <h3>Playera Oversize Blanca Versace</h3>
+                <p>$25900 MXN</p>
+                <button onclick="agregarCarrito('Playera Oversize Blanca', 259)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="accesorios">
+                <img src="https://www.elpalaciodehierro.com/on/demandware.static/-/Sites-palacio-master-catalog/default/dwffcf397a/images/40083635/beige/large/40083636_BEIGE_x1.jpg" alt="Gorra Negra">
+                <h3>Gorra Burberry</h3>
+                <p>$19900 MXN</p>
+                <button onclick="agregarCarrito('Gorra Negra', 199)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="calzado">
+                <img src="https://la.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-tenis-lv-x-tm-lv-trainer--ASU008TM02_PM2_Front%20view.jpg" alt="Tenis Urbanos">
+                <h3>Tenis Urbanos Louis Vuitton</h3>
+                <p>$79900 MXN</p>
+                <button onclick="agregarCarrito('Tenis Urbanos', 799)">Agregar al carrito</button>
+            </div>
+
+
+            <div class="producto" data-categoria="calzado">
+                <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQ43Jkjpernv1Z_nLmqvAGKDjw5iWpS-q7OYncBVwpoE49q69FZjg9LElpfjCka5PhXZFjF7dvko3sgQXBJNJQKobZyLRCRuwF-iwAnb84s" alt="Tenis Urbanos">
+                <h3>Tenis  Christian Dior </h3>
+                <p>$39000 MXN</p>
+                <button onclick="agregarCarrito('Tenis Urbanos', 799)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="calzado">
+                <img src="https://balenciaga.dam.kering.com/m/2451d4638dc6b6f/Medium-617239W2DB11013_F.jpg?v=8" alt="Tenis Urbanos">
+                <h3>Tenis Balenciaga</h3>
+                <p>$21000 MXN</p>
+                <button onclick="agregarCarrito('Tenis Urbanos', 799)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="calzado">
+                <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSE7GY450KZEoXmHXPpVCssIvMImtKZzfViGPAWpV_kw9uQmmPYdiyDo0l7JuXcWwuGmGBgQy2PwI7FHoGOMLqabAwRgb1xtdA3AUhD4DrX" alt="Tenis Urbanos">
+                <h3>Christian Louboutin</h3>
+                <p>$44500 MXN</p>
+                <button onclick="agregarCarrito('Tenis Urbanos', 799)">Agregar al carrito</button>
+            </div>
+            <div class="producto" data-categoria="hombre">
+                <img src="https://www.versace.com/dw/image/v2/BGWN_PRD/on/demandware.static/-/Sites-ver-master-catalog/default/dwb7efb6fd/original/90_1013784-1A09695_2B130_20_MedusaKidsZipHoodie-Sweatshirts~~Knitwear-Versace-online-store_0_3.jpg?sw=550&q=85&strip=true" alt="Sudadera Cremallera">
+                <h3>Sudadera Cremallera Versace</h3>
+                <p>$45900 MXN</p>
+                <button onclick="agregarCarrito('Sudadera Cremallera', 459)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="hombre">
+                <img src="https://www.prada.com/content/dam/pradabkg_products/2/22X/22X901/1WQ9F0002/22X901_1WQ9_F0002_S_WMO_SLF.jpg" alt="Short Deportivo">
+                <h3>Short Deportivo Prada</h3>
+                <p>$24900 MXN</p>
+                <button onclick="agregarCarrito('Short Deportivo', 249)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="mujer">
+                <img src="https://static.fendi.com/dam/is/image/fendi/FZXD77AYLRF1T6U_01?wid=1000&hei=1000&hash=d3a5506b4a7d7fa25819c1bdd175328a-1978c7d2f62" alt="Camisa Beige">
+                <h3>Camisa Beige Fendi</h3>
+                <p>$32900 MXN</p>
+                <button onclick="agregarCarrito('Camisa Beige', 329)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="hombre">
+                <img src="https://la.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-jeans-de-corte-slim-elasticos--HID70WDKN650_PM2_Front%20view.jpg" alt="Pantalón Slim Fit">
+                <h3>Pantalón Slim Fit Louis Vuitton</h3>
+                <p>$44900 MXN</p>
+                <button onclick="agregarCarrito('Pantalón Slim Fit', 449)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="mujer">
+                <img src="https://coachmx.vteximg.com.br/arquivos/ids/214472-512-512/cm397_blk_1.jpg?v=638654822053130000" alt="Chaqueta Negra">
+                <h3>Chaqueta Negra Coach</h3>
+                <p>$69900 MXN</p>
+                <button onclick="agregarCarrito('Chaqueta Negra ', 699)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="mujer">
+                <img src="https://zshopp.com/wp-content/uploads/2022/01/rosado-24.jpg" alt="Conjunto Deportivo">
+                <h3>Conjunto Deportivo Channel</h3>
+                <p>$47896 MXN</p>
+                <button onclick="agregarCarrito('Conjunto Deportivo', 499)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="accesorios">
+                <img src="https://media.gucci.com/style/DarkGray_Center_0_0_1200x1200/1747324804/853971_FAFFP_2547_001_100_0000_Light-bolsa-tote-grande-gucci-giglio.jpg" alt="Conjunto Deportivo">
+                <h3>Bolso P Mujer Gucci </h3>
+                <p>$499 MXN</p>
+                <button onclick="agregarCarrito('Bolso P Mujer', 499)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="mujer">
+                <img src="https://static.fendi.com/dam/is/image/fendi/FZDC83ASJTF0GGE_01?wid=1000&hei=1000&hash=37d975c50e6461fa22d48f8ee8505ead-1976c40f365" alt="Conjunto Deportivo">
+                <h3>Vestido Fendi</h3>
+                <p>$49900 MXN</p>
+                <button onclick="agregarCarrito('Vestido', 499)">Agregar al carrito</button>
+            </div>
+
+             <div class="producto" data-categoria="mujer">
+                <img src="https://assets.christiandior.com/is/image/diorprod/357P15A2970X5803_E01?$r2x3_default_s85$&crop=466,489,1037,1013&wid=1334&hei=2000&scale=0.85&bfc=on&qlt=85" alt="Conjunto Deportivo">
+                <h3>Falda christian dior</h3>
+                <p>$30563 MXN</p>
+                <button onclick="agregarCarrito('Falda ', 499)">Agregar al carrito</button>
+            </div>
+
+            
+             <div class="producto" data-categoria="mujer">
+                <img src="https://la.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-minifalda-monograma--FTSK29MIX900_PM2_Front%20view.jpg" alt="Conjunto Deportivo">
+                <h3>Falda  Louis Vuitton</h3>
+                <p>$33020 MXN</p>
+                <button onclick="agregarCarrito('Falda', 499)">Agregar al carrito</button>
+            </div>
+
+            
+             <div class="producto" data-categoria="mujer">
+                <img src="https://la.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-pantalon-denim-monograma-acampanado--FTPI02EFY610_PM2_Front%20view.jpg" alt="Conjunto Deportivo">
+                <h3>Jeans  Louis Vuitton </h3>
+                <p>$41236 MXN</p>
+                <button onclick="agregarCarrito('Jeans ', 499)">Agregar al carrito</button>
+            </div>
+
+            
+             <div class="producto" data-categoria="mujer">
+                <img src="https://assets.christiandior.com/is/image/diorprod/457C71A2968X5803_E01?$r2x3_default_s85$&crop=603,150,795,1368&wid=1334&hei=2000&scale=0.85&bfc=on&qlt=85" alt="Conjunto Deportivo">
+                <h3>Chaleco Christian Dior </h3>
+                <p>$49999 MXN</p>
+                <button onclick="agregarCarrito('chaleco ', 499)">Agregar al carrito</button>
+            </div>
+
+            
+             <div class="producto" data-categoria="mujer">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNxlW8m6VBAXfWGKIxziSso_lim4ceN375QQ&s" alt="Conjunto Deportivo">
+                <h3>Sudadera para Mujer Fendi </h3>
+                <p>$55230 MXN</p>
+                <button onclick="agregarCarrito('sudadera ', 499)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto" data-categoria="accesorios">
+                <img src="https://images.stockx.com/images/Louis-Vuitton-Belt-LV-Shape-40MM-Reversible-Black-Blue.jpg?fit=fill&bg=FFFFFF&w=480&h=320&q=60&dpr=1&trim=color&trimcolor=ffffff&updated_at=1677070763" alt="Cinto Louis Vuitton">
+                <h3> Cinto Louis Vuitton </h3>
+                <p>$11100 MXN</p>
+                <button onclick="agregarCarrito('Cinto Louis Vuitton', 499)">Agregar al carrito</button>
+            </div>
+            <div class="producto" data-categoria="accesorios">
+                <img src="https://media.gucci.com/style/DarkGray_Center_0_0_980x980/1658942168/610932_J0740_1031_002_100_0000_Light-lentes-de-sol-con-marco-redondo.jpg" alt="Lentes Gucci">
+                <h3> Lentes Gucci </h3>
+                <p>$12000 MXN</p>
+                <button onclick="agregarCarrito('Lentes Gucci', 499)">Agregar al carrito</button>
+            </div>
+            <div class="producto" data-categoria="accesorios">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ67rQzqzA_JD-D4AAEEbT_ThEwDbHQxhYQ_w&s" alt="Corbata Fendi">
+                <h3> Corbata Fendi </h3>
+                <p>$10000 MXN</p>
+                <button onclick="agregarCarrito('Corbata Fendi', 499)">Agregar al carrito</button>
+            </div>
+            <div class="producto" data-categoria="accesorios">
+                <img src="https://rolex.marioramos.com.mx/img-rolex/watches-models/m126333-0010-gallery3-landscape.webp" alt="Reloj Rolex">
+                <h3> Reloj Rolex </h3>
+                <p>$1000000 MXN</p>
+                <button onclick="agregarCarrito('Reloj Rolex', 499)">Agregar al carrito</button>
+            </div>
+
+
+
+        </div>
+    </section>
+
+    
+    <div id="carrito">
+        <h2>Carrito</h2>
+        <ul id="lista-carrito"></ul>
+        <p class="total">Total: $<span id="total">0</span> MXN</p>
+        <button class="vaciar" onclick="vaciarCarrito()">Vaciar Carrito</button>
+    </div>
+    <!-- MODAL DE PRODUCTO -->
+<div id="modal-producto" class="modal">
+    <div class="modal-contenido">
+        <span class="cerrar" onclick="cerrarModal()">&times;</span>
+        <img id="modal-img" src="" alt="">
+        <h2 id="modal-nombre"></h2>
+        <p id="modal-precio"></p>
+        <p id="modal-desc"></p>
+        <button id="btn-agregar-modal">Agregar al carrito</button>
+    </div>
+</div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
